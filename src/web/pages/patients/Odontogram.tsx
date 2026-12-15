@@ -24,7 +24,7 @@ export const CONDITION_INFO: Record<Condition, { label: string; color: string; c
   missing: { label: "Missing", color: "#9aa8aa", code: "M", surface: false },
   for_extraction: { label: "For extraction", color: "#e0453a", code: "X", surface: false },
   extracted: { label: "Extracted", color: "#7f8f91", code: "Ex", surface: false },
-  implant: { label: "Implant", color: "#0f9488", code: "Imp", surface: false },
+  implant: { label: "Implant", color: "#0a6f66", code: "Imp", surface: false },
   bridge: { label: "Bridge", color: "#b26a00", code: "Br", surface: false },
   healthy: { label: "Healthy", color: "var(--surface)", code: "", surface: true },
 };

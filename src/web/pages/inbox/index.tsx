@@ -111,9 +111,9 @@ function Inbox() {
             </span>
             {(c.has_draft || c.bot_paused || c.is_test) ? (
               <span className="tf-meta">
-                {c.has_draft ? <Badge tone="green">Draft</Badge> : null}
-                {c.bot_paused ? <Badge tone="amber">Bot paused</Badge> : null}
-                {c.is_test && <Badge tone="blue">Test</Badge>}
+                {c.has_draft ? <Badge tone="green"><Icon name="edit" size={14} strokeWidth={2.2} />Draft</Badge> : null}
+                {c.bot_paused ? <Badge tone="amber"><Icon name="pause" size={14} strokeWidth={2.4} />Bot paused</Badge> : null}
+                {c.is_test && <Badge tone="blue"><Icon name="flask" size={14} strokeWidth={2.2} />Test</Badge>}
               </span>
             ) : null}
           </span>
@@ -139,9 +139,9 @@ function Inbox() {
         onChange={pickFilter}
         tabs={[
           { value: "all", label: "All" },
-          { value: "messenger", label: "Messenger" },
-          { value: "sms", label: "SMS" },
-          { value: "email", label: "Email" },
+          { value: "messenger", label: <span className="tab-ico"><Icon name="messenger" size={17} />Messenger</span> },
+          { value: "sms", label: <span className="tab-ico"><Icon name="sms" size={17} />SMS</span> },
+          { value: "email", label: <span className="tab-ico"><Icon name="emails" size={17} />Email</span> },
         ]}
       />
       {list.error && <Alert tone="error">{list.error}</Alert>}

@@ -57,20 +57,20 @@ export default function Profile() {
       </div>
       <MedicalAlerts mh={mh} />
       {!p.privacy_consent && (
-        <Alert tone="warn">No data privacy consent. <Link to={`/patients/${p.id}/edit`}>Add consent</Link></Alert>
+        <Alert tone="warn"><span className="row" style={{ gap: 8 }}><Icon name="alert" size={18} /><span style={{ flex: 1 }}>No privacy consent.</span><Link to={`/patients/${p.id}/edit`}>Add</Link></span></Alert>
       )}
       <div style={{ height: 14 }} />
       <Tabs<Tab>
         value={tab}
         onChange={(v) => setParams(v === "overview" ? {} : { tab: v }, { replace: true })}
         tabs={[
-          { value: "overview", label: "Overview" },
+          { value: "overview", label: <span className="tab-ico"><Icon name="user" size={17} />Overview</span> },
           ...(clinical ? [
-            { value: "chart" as const, label: "Chart" },
-            { value: "visits" as const, label: `Visits${visits.data ? ` (${visits.data.visits.length})` : ""}` },
-            { value: "files" as const, label: "Files" },
+            { value: "chart" as const, label: <span className="tab-ico"><Icon name="tooth" size={17} />Chart</span> },
+            { value: "visits" as const, label: <span className="tab-ico"><Icon name="calendar" size={17} />Visits{visits.data ? <span className="tab-n">{visits.data.visits.length}</span> : null}</span> },
+            { value: "files" as const, label: <span className="tab-ico"><Icon name="file" size={17} />Files</span> },
           ] : []),
-          { value: "privacy", label: "Privacy" },
+          { value: "privacy", label: <span className="tab-ico"><Icon name="lock" size={17} />Privacy</span> },
         ]}
       />
       {tab === "overview" && <Overview p={p} mh={mh} visits={visits.data?.visits ?? []} />}
@@ -90,13 +90,21 @@ export function MedicalAlerts({ mh }: { mh: MedicalHistory }) {
   return <div className="med-alert" role="alert">{items}</div>;
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+/** One fact. An empty fact shows nothing: the screen lists only what the clinic knows. */
+function Row({ label, icon, children }: { label: string; icon?: string; children: ReactNode }) {
+  if (!children) return null;
   return (
     <div className="kv">
-      <span>{label}</span>
-      <div>{children || <span className="muted">—</span>}</div>
+      <span>{icon && <Icon name={icon} size={15} />}{label}</span>
+      <div>{children}</div>
     </div>
   );
+}
+
+/** Empty fields as one tap target, not as rows of dashes. */
+function Missing({ to, names }: { to: string; names: string[] }) {
+  if (!names.length) return null;
+  return <Link to={to} className="pf-missing"><Icon name="plus" size={16} strokeWidth={2.2} />{names.join(", ")}</Link>;
 }
 
 function Overview({ p, mh, visits }: { p: Patient; mh: MedicalHistory; visits: Visit[] }) {
@@ -105,24 +113,29 @@ function Overview({ p, mh, visits }: { p: Patient; mh: MedicalHistory; visits: V
   return (
     <div className="grid-2" style={{ alignItems: "start" }}>
       <Card title="Details" actions={<Link className="btn sm" to={`/patients/${p.id}/edit`}>Edit</Link>}>
-        <Row label="Birthday">{p.birthday ? fmtDate(p.birthday) : null}</Row>
-        <Row label="Mobile">{p.mobile}</Row>
-        <Row label="Email">
-          {p.email}
-          {p.email && (
-            <div className="small muted">
-              {p.email_unsubscribed_at ? `Unsubscribed ${fmtDate(p.email_unsubscribed_at)}` : p.email_consent ? "OK to email" : "No email consent"}
-            </div>
-          )}
+        <Row label="Birthday" icon="calendar">{p.birthday ? fmtDate(p.birthday) : null}</Row>
+        <Row label="Mobile" icon="phone">{p.mobile}</Row>
+        <Row label="Email" icon="emails">
+          {p.email ? (
+            <>
+              {p.email}
+              <div className="small muted">
+                {p.email_unsubscribed_at ? `Unsubscribed ${fmtDate(p.email_unsubscribed_at)}` : p.email_consent ? "OK to email" : "No email consent"}
+              </div>
+            </>
+          ) : null}
         </Row>
-        <Row label="Address">{p.address}</Row>
-        <Row label="Emergency contact">
+        <Row label="Address" icon="today">{p.address}</Row>
+        <Row label="Emergency contact" icon="alert">
           {p.emergency_contact_name && <>{p.emergency_contact_name} {p.emergency_contact_mobile && <span className="muted">· {p.emergency_contact_mobile}</span>}</>}
         </Row>
-        <Row label="Source">{p.source}</Row>
-        <Row label="Privacy consent">{p.privacy_consent ? `Yes, ${fmtDate(p.privacy_consent_date)}` : <span className="red">Not yet</span>}</Row>
-        <Row label="Notes">{p.notes && <span style={{ whiteSpace: "pre-wrap" }}>{p.notes}</span>}</Row>
-        <Row label="Added">{fmtDate(p.created_at)}</Row>
+        <Row label="Source" icon="share">{p.source}</Row>
+        <Row label="Notes" icon="edit">{p.notes && <span style={{ whiteSpace: "pre-wrap" }}>{p.notes}</span>}</Row>
+        <Row label="Added" icon="clock">{fmtDate(p.created_at)}</Row>
+        <Missing to={`/patients/${p.id}/edit`} names={[
+          !p.birthday && "Birthday", !p.mobile && "Mobile", !p.email && "Email", !p.address && "Address",
+          !p.emergency_contact_name && "Emergency contact",
+        ].filter((x): x is string => !!x)} />
       </Card>
       <div className="stack" style={{ gap: 16 }}>
         <Card title="Medical history" actions={<Link className="btn sm" to={`/patients/${p.id}/edit`}>Edit</Link>}>
@@ -131,6 +144,9 @@ function Overview({ p, mh, visits }: { p: Patient; mh: MedicalHistory; visits: V
           <Row label="Conditions">{mh.conditions}</Row>
           <Row label="Medications">{mh.medications}</Row>
           <Row label="Blood pressure">{mh.blood_pressure_note}</Row>
+          {!mh.alerts && !mh.allergies && !mh.conditions && !mh.medications && !mh.blood_pressure_note && (
+            <div className="pf-none"><Icon name="checkCircle" size={18} /> None on file</div>
+          )}
           {mh.updated_at && <div className="small muted" style={{ marginTop: 8 }}>Updated {fmtDate(mh.updated_at)}</div>}
         </Card>
         {clinical && <Card title="Last visit" actions={<Link className="btn sm" to={`?tab=visits`}>All</Link>}>

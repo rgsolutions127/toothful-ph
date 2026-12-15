@@ -39,7 +39,8 @@ export function Segmented<T extends string>({ options, value, onChange, full }: 
   );
 }
 
-const AVATAR_TONES = ["#0f9488", "#2463c7", "#b26a00", "#7c4dcc", "#c2417a", "#1f8a4c"];
+// Solid fills with white initials: each tone gives 5.8:1 or more with #fff.
+const AVATAR_TONES = ["#0a6f66", "#1f5fd0", "#8a4b00", "#6b3fc0", "#a8336a", "#17703f"];
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const initials = ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
@@ -47,7 +48,7 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const bg = AVATAR_TONES[h % AVATAR_TONES.length];
   return (
-    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.38, background: `color-mix(in srgb, ${bg} 16%, transparent)`, color: bg }} aria-hidden="true">
+    <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.38, background: bg, color: "#fff" }} aria-hidden="true">
       {initials}
     </span>
   );

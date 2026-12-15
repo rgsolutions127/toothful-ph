@@ -27,6 +27,10 @@ export interface CalConfig { hours: ClinicHours; appointment_default_min: number
 export const STATUS_LABEL: Record<Status, string> = {
   booked: "Booked", confirmed: "Confirmed", done: "Done", no_show: "No-show", cancelled: "Cancelled",
 };
+/** One icon for each status. The same icons show on Today. */
+export const STATUS_ICON: Record<Status, string> = {
+  booked: "clock", confirmed: "check", done: "checkCircle", no_show: "noShow", cancelled: "close",
+};
 export const STATUS_TONE: Record<Status, "blue" | "teal" | "green" | "red" | undefined> = {
   booked: "blue", confirmed: "teal", done: "green", no_show: "red", cancelled: undefined,
 };

@@ -40,6 +40,12 @@
 .cal-appt { position: absolute; border-radius: 7px; padding: 4px 7px; font-size: 13px; line-height: 1.25; overflow: hidden; cursor: pointer; border-left: 4px solid; z-index: 2; box-shadow: var(--shadow); color: var(--text); transition: transform 110ms ease-out, filter 120ms ease; }
 .cal-appt:active { transform: scale(0.98); }
 @media (hover: hover) { .cal-appt:hover { filter: brightness(0.97); } }
+.cal-appt-st { float: right; margin: 1px 0 0 4px; display: flex; }
+.cal-appt.booked .cal-appt-st { color: var(--blue); }
+.cal-appt.confirmed .cal-appt-st { color: var(--teal-strong); }
+.cal-appt.done .cal-appt-st { color: var(--green); }
+.cal-appt.no_show .cal-appt-st { color: var(--red); }
+.cal-appt.cancelled .cal-appt-st { color: var(--muted); }
 .cal-appt .who { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-appt .what { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cal-appt.booked { background: var(--blue-soft); border-color: var(--blue); }
@@ -50,7 +56,8 @@
 .cal-appt.cancelled .who { text-decoration: line-through; }
 
 .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: var(--muted); align-items: center; }
-.cal-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend > span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.cal-legend-l { color: var(--muted); font-weight: 500; }
 .cal-show-cancelled { margin-left: auto; }
 .appt-status-row { display: flex; gap: 8px; flex-wrap: wrap; }
 

@@ -6,7 +6,7 @@ import { manilaToday } from "../../format";
 import AppointmentModal from "./AppointmentModal";
 import {
   addDays, dayHours, dayLabel, dayStartIso, hourLabel, isoDate, isoHhmm, toMin, weekStart,
-  STATUS_LABEL, type Appt, type CalConfig, type Status,
+  STATUS_ICON, STATUS_LABEL, type Appt, type CalConfig, type Status,
 } from "./model";
 import "./calendar.css";
 
@@ -123,9 +123,9 @@ function CalendarPage() {
       )}
       <div className="cal-legend">
         {LEGEND.map(({ s, color }) => (
-          <span key={s}><span className="dot" style={{ background: color }} />{STATUS_LABEL[s]}</span>
+          <span key={s} style={{ color }}><Icon name={STATUS_ICON[s]} size={16} strokeWidth={2.2} /><span className="cal-legend-l">{STATUS_LABEL[s]}</span></span>
         ))}
-        <span><span className="dot amber" />Lunch</span>
+        <span style={{ color: "var(--amber)" }}><span className="dot amber" /><span className="cal-legend-l">Lunch</span></span>
         {cancelledCount > 0 && (
           <label className="check small cal-show-cancelled">
             <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} />
@@ -379,9 +379,9 @@ function DayColumn({ date, cfg, lo, hi, height, appts, nowMin, onSlot, onAppt }:
             title={`${a.first_name} ${a.last_name} · ${hourLabel(s)} · ${a.duration_min} min${a.procedure ? ` · ${a.procedure}` : ""} · ${STATUS_LABEL[a.status]}`}
             onClick={(e) => { e.stopPropagation(); onAppt(a.id); }}
           >
+            <span className="cal-appt-st" aria-label={STATUS_LABEL[a.status]}><Icon name={STATUS_ICON[a.status]} size={16} strokeWidth={2.2} /></span>
             <div className="who">{a.first_name} {a.last_name}</div>
             {hpx >= 40 && <div className="what">{hourLabel(s)}{a.procedure ? ` · ${a.procedure}` : ""}</div>}
-            {hpx >= 58 && a.status !== "booked" && <div className="what">{STATUS_LABEL[a.status]}</div>}
           </div>
         );
       })}

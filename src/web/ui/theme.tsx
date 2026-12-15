@@ -20,7 +20,7 @@ export function applyTheme(choice: ThemeChoice) {
   if (choice === "auto") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", choice);
   // Phone status bar / browser bar color.
-  const color = isDark(choice) ? "#0b1213" : "#f4f7f7";
+  const color = isDark(choice) ? "#0e1617" : "#f6f8f7";
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", color));
 }
 
