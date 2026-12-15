@@ -51,5 +51,9 @@
         "description": "Storage for patient files. Turn on R2 in your Cloudflare account first."
       }
     }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261207.1": true
   }
 }
