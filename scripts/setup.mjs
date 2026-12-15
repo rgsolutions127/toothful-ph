@@ -40,6 +40,14 @@ const who = wrangler(["whoami"]);
 if (!who.ok || /not authenticated/i.test(who.out)) {
   stop("Not logged in to Cloudflare. Run `npx wrangler login`, approve it in the browser, then run this again.");
 }
+// Check R2 before anything is created, so a stop here leaves the account unchanged.
+const r2 = wrangler(["r2", "bucket", "list"], { quiet: true });
+if (!r2.ok) {
+  if (/10042|enable R2/i.test(r2.out)) {
+    stop("R2 is off. Open R2 in the Cloudflare dashboard and turn it on. After the checkout, R2 can take a few minutes to start. Wait 5 minutes, then run this again.");
+  }
+  stop("Could not reach R2. If you have more than one Cloudflare account, set CLOUDFLARE_ACCOUNT_ID to the account you want.");
+}
 
 console.log(`2/6 Database ${dbName}`);
 const list = wrangler(["d1", "list", "--json"]);

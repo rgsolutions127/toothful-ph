@@ -13,7 +13,8 @@ Follow `SETUP.md` in order. It is the single source for the steps. The user may 
 
 1. Ask which channels they want: Messenger, email, SMS. Ask if they want the AI chatbot. Skip the sections they do not want.
 2. Look at your tools. If you can control a browser, drive the steps on screen. If you cannot, open or give the link, then tell the user exactly what to click.
-3. Run the terminal commands yourself. Before you deploy, show the user which Cloudflare account is logged in (`npx wrangler whoami`) and ask if it is the right one.
+3. Check `git --version` and `node --version` (22 or newer). If one is missing, tell the user, then install it: `winget` on Windows, Homebrew on Mac (see `SETUP.md` step 2). Open a new terminal after the install.
+4. Run the terminal commands yourself. Before you deploy, show the user which Cloudflare account is logged in (`npx wrangler whoami`) and ask if it is the right one.
 
 ### Who does what
 

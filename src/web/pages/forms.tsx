@@ -180,7 +180,7 @@ export function MetaForm({ data, onSaved }: { data: SettingsData; onSaved: () =>
   };
   return (
     <div className="stack">
-      <p className="muted">Get these from the clinic's Meta app for its Facebook Page. Save both. Without the app secret, the app refuses all messages from Facebook. <a href="https://github.com/mijsjohaniglesia/toothful-crm/blob/main/SETUP.md" target="_blank" rel="noreferrer">Setup guide</a></p>
+      <p className="muted">Get these from the clinic's Meta app for its Facebook Page. Save both. Without the app secret, the app refuses all messages from Facebook. <a href="https://github.com/rgsolutions127/toothful-ph/blob/main/SETUP.md" target="_blank" rel="noreferrer">Setup guide</a></p>
       <Field label="Page access token" hint={data.secrets.meta_page_token ? `Saved: ${data.secrets.meta_page_token}` : "Not saved yet."}>
         <Input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} />
       </Field>

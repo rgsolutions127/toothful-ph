@@ -1,4 +1,4 @@
-# Toothful CRM
+# Toothful PH
 
 Open source CRM for a solo dental clinic. It runs on your own Cloudflare account, with your own API keys. Claude Code or Codex can do the setup with you on screen.
 
@@ -34,13 +34,13 @@ The dentist is the owner and adds staff in **Settings → Staff**. Each person g
 
 ## Set up with Claude Code or Codex
 
-You need a computer with [Node.js 22 or newer](https://nodejs.org), [Git](https://git-scm.com), and Claude Code or Codex.
+You need a computer with Claude Code or Codex. The assistant installs [Git](https://git-scm.com) and [Node.js 22 or newer](https://nodejs.org) if they are missing.
 
 1. Open Claude Code or Codex in an empty folder.
 2. Paste this:
 
 ```text
-Set up https://github.com/mijsjohaniglesia/toothful-crm for me. Clone it, read AGENTS.md, then follow it step by step.
+Set up https://github.com/rgsolutions127/toothful-ph for me. Clone it, read AGENTS.md, then follow it step by step.
 ```
 
 The assistant opens each website and does the setup steps. You log in, accept terms, and paste the keys into your own Toothful app. Never paste a key into the chat.
@@ -51,7 +51,7 @@ In Claude Code, you can also open the cloned folder and type `/setup-toothful`.
 
 Follow [SETUP.md](SETUP.md), or use the button and continue at step 3 of SETUP.md.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mijsjohaniglesia/toothful-crm)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rgsolutions127/toothful-ph)
 
 ## Accounts
 
@@ -86,6 +86,10 @@ Open http://localhost:8790. Checks: `npm run typecheck` and `npm test`. Code map
 ## Patient data
 
 You are responsible for the patient data in your install. In the Philippines, the Data Privacy Act (RA 10173) applies. Read [SECURITY.md](SECURITY.md) before you add real patients.
+
+## Credits
+
+Toothful PH is based on [Toothful CRM](https://github.com/mijsjohaniglesia/toothful-crm) by mijsjohaniglesia, under the MIT License. This copy adds a new phone design and setup fixes for Windows and new npm versions.
 
 ## License
 

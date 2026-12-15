@@ -8,15 +8,22 @@ Do steps 1 to 3 first. Steps 4 to 7 are optional, and you can do them later in a
 
 1. Make an account at https://dash.cloudflare.com/sign-up, or log in.
 2. Open **Workers & Pages** once. If Cloudflare asks, choose your `workers.dev` name.
-3. Open **R2** and complete the checkout to turn it on. R2 has a free monthly amount. Read the prices on that page.
+3. Open **R2** and complete the checkout to turn it on. R2 has a free monthly amount. Read the prices on that page. R2 can take a few minutes to start after the checkout. If `npm run setup` says R2 is off, wait 5 minutes and run it again.
 
 ## 2. Install the app
 
-You need Node.js 22 or newer and Git.
+You need Node.js 22 or newer and Git. To check, run `node --version` and `git --version`. If one is missing, install it:
+
+| Computer | Command |
+| --- | --- |
+| Windows | `winget install --id Git.Git -e` and `winget install --id OpenJS.NodeJS.LTS -e` |
+| Mac | Install [Homebrew](https://brew.sh), then `brew install git node` |
+
+Then close the terminal and open a new one.
 
 ```bash
-git clone https://github.com/mijsjohaniglesia/toothful-crm.git
-cd toothful-crm
+git clone https://github.com/rgsolutions127/toothful-ph.git
+cd toothful-ph
 npm install
 npx wrangler login
 npx wrangler whoami
@@ -160,7 +167,7 @@ Patient replies need a two-way number. Ask Movider if it offers one in your coun
 Make a backup first (see SECURITY.md). In your folder, get the new code, then deploy:
 
 ```bash
-git pull https://github.com/mijsjohaniglesia/toothful-crm.git main
+git pull https://github.com/rgsolutions127/toothful-ph.git main
 npm install
 npm run deploy
 ```
